@@ -1,0 +1,67 @@
+{
+  "model_version": "oulad-risk-v1",
+  "dataset": "Open University Learning Analytics Dataset (UCI, 2017)",
+  "feature_names": [
+    "total_clicks",
+    "active_days",
+    "avg_clicks_per_active_day",
+    "resources_accessed",
+    "assessments_submitted",
+    "studied_credits",
+    "previous_attempts"
+  ],
+  "target": "Fail or Withdrawn",
+  "records": 32593,
+  "train_records": 26122,
+  "test_records": 6471,
+  "selected_model": "random_forest",
+  "metrics": [
+    {
+      "model": "logistic_regression",
+      "accuracy": 0.8649,
+      "balanced_accuracy": 0.866,
+      "precision": 0.8924,
+      "recall": 0.8446,
+      "f1": 0.8679,
+      "roc_auc": 0.931,
+      "pr_auc": 0.9525,
+      "confusion_matrix": [
+        [
+          2727,
+          346
+        ],
+        [
+          528,
+          2870
+        ]
+      ],
+      "cv_roc_auc": 0.9385
+    },
+    {
+      "model": "random_forest",
+      "accuracy": 0.8816,
+      "balanced_accuracy": 0.8858,
+      "precision": 0.967,
+      "recall": 0.8019,
+      "f1": 0.8768,
+      "roc_auc": 0.9435,
+      "pr_auc": 0.9605,
+      "confusion_matrix": [
+        [
+          2980,
+          93
+        ],
+        [
+          673,
+          2725
+        ]
+      ],
+      "cv_roc_auc": 0.9477
+    }
+  ],
+  "limitations": [
+    "Observational research data is not a causal measure.",
+    "The model is a decision-support prototype and must not determine grades or progression.",
+    "Demographic fairness requires additional institutional data and review."
+  ]
+}

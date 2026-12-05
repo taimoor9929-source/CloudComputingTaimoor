@@ -1,0 +1,3 @@
+# Assessment requirements summary
+
+The supplied master instruction defines EduPredict Cloud as a Phase 1 local implementation for COM7333 Enterprise Cloud Computing. It requires a functional React/Flask learning platform, authentic OULAD-based machine learning, responsible AI safeguards, reproducible testing, documentation and genuine version history. It explicitly defers AWS/Render provisioning, Docker deployment, Infrastructure as Code and active CI/CD to Phase 2. The original assessment brief and lecture presentations remain in the repository as supplied resources; no claim is made here about criteria not independently extracted from those files.
