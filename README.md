@@ -48,3 +48,4 @@ The live deployment is available at [http://13.53.131.195](http://13.53.131.195)
 The deployment workflow requires the repository secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, belonging to a narrowly scoped deployment user with `ssm:SendCommand`, `ssm:GetCommandInvocation` and `ssm:DescribeInstanceInformation`. The EC2 instance must have an instance profile with `AmazonSSMManagedInstanceCore` and be registered as a managed SSM node. GitHub OIDC is preferred, but this AWS account currently requires an upgrade before identity providers can be activated.
 
 See [docs/architecture.md](docs/architecture.md), [docs/machine-learning-methodology.md](docs/machine-learning-methodology.md), [docs/requirements-traceability-matrix.md](docs/requirements-traceability-matrix.md) and [docs/phase-2-handover.md](docs/phase-2-handover.md).
+
