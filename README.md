@@ -41,8 +41,10 @@ npm run build
 
 The risk model is an academic decision-support prototype. It must not determine grades, progression, admissions, funding, discipline or eligibility. It uses anonymised historical research data, expresses uncertainty, and requires qualified staff to interpret any support signal. OULAD is observational and may not generalise to this university.
 
-## Phase status
+## Deployment
 
-Implemented locally: application, ML pipeline, model evaluation metadata, API, frontend integration, tests and documentation. Deferred by instruction: AWS/Render provisioning, Docker deployment, Infrastructure as Code and active GitLab CI/CD.
+The live deployment is available at [http://13.53.131.195](http://13.53.131.195). The `main` branch is configured for GitHub Actions: every push runs the CI gate and, after it passes, deploys the latest commit to the existing EC2 instance through AWS Systems Manager. The workflow does not require an inbound SSH rule.
+
+The deployment workflow requires the repository secret `AWS_DEPLOY_ROLE_ARN`. AWS must trust this repository's GitHub OIDC subject and allow `ssm:SendCommand`, `ssm:GetCommandInvocation` and `ssm:DescribeInstanceInformation`. The EC2 instance must have an instance profile with `AmazonSSMManagedInstanceCore` and be registered as a managed SSM node.
 
 See [docs/architecture.md](docs/architecture.md), [docs/machine-learning-methodology.md](docs/machine-learning-methodology.md), [docs/requirements-traceability-matrix.md](docs/requirements-traceability-matrix.md) and [docs/phase-2-handover.md](docs/phase-2-handover.md).
