@@ -70,7 +70,7 @@ jobs:
             --instance-ids "$EC2_INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
             --comment "EduPredict deployment ${GITHUB_SHA}" \
-            --parameters 'commands=["set -eux", "sudo git -C /opt/edupredict fetch origin main", "sudo git -C /opt/edupredict reset --hard origin/main", "sudo docker build --pull -t edupredict-cloud:latest /opt/edupredict", "sudo docker rm -f edupredict-cloud || true", "sudo docker run -d --name edupredict-cloud --restart unless-stopped -p 80:5000 edupredict-cloud:latest", "curl --fail --retry 10 --retry-delay 2 http://127.0.0.1/api/health"]' \
+            --parameters 'commands=["set -eux", "sudo git -C /opt/edupredict fetch origin main", "sudo git -C /opt/edupredict reset --hard origin/main", "sudo docker build --pull -t edupredict-cloud:latest /opt/edupredict", "sudo docker rm -f edupredict-cloud || true", "sudo docker run -d --name edupredict-cloud --restart unless-stopped -p 80:5000 edupredict-cloud:latest", "for attempt in {1..45}; do if ! sudo docker ps --format={{.Names}} | grep -qx edupredict-cloud; then sudo docker logs edupredict-cloud || true; exit 1; fi; if curl --fail --silent --show-error http://127.0.0.1/api/health; then exit 0; fi; sleep 2; done; sudo docker logs edupredict-cloud; exit 1"]' \
             --query 'Command.CommandId' \
             --output text)
           echo "command_id=$command_id" >> "$GITHUB_OUTPUT"
