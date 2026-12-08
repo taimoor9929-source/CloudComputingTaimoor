@@ -87,5 +87,5 @@ def frontend(path):
         if (FRONTEND / "index.html").exists(): return send_from_directory(FRONTEND, "index.html")
     return jsonify({"message":"EduPredict Cloud API is running","docs":"See docs/api-documentation.md"})
 
-if __name__ == "__main__": app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=True)
+if __name__ == "__main__": app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
 
