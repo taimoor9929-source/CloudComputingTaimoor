@@ -1,9 +1,8 @@
 # GitHub Actions deployment
 
-EduPredict Cloud uses two workflows:
+EduPredict Cloud uses one pipeline workflow:
 
-- `ci.yml` runs backend tests and the production frontend build on pushes and pull requests to `main`.
-- `deploy.yml` runs on a push to `main` (or manually) and sends the deployment script to EC2 through AWS Systems Manager.
+- `ci.yml` runs backend tests and the production frontend build on pushes and pull requests to `main`. On a push to `main`, the deployment job runs only after both checks pass and sends the deployment script to EC2 through AWS Systems Manager.
 
 ## Required AWS setup
 
