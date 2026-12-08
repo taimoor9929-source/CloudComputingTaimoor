@@ -10,4 +10,4 @@ Install `requirements.txt`, ensure `data/raw/oulad_full.zip` exists, run `python
 
 ## Next stage
 
-Create and validate a Dockerfile; add a Render Blueprint; design private S3 and EC2/CloudFormation resources; configure least-privilege IAM; add GitLab CI stages for Python tests, frontend build, dependency scanning, container build, deployment and health-check rollback. Obtain explicit approval before provisioning or incurring cloud costs.
+The AWS deployment package now includes a Dockerfile and Elastic Beanstalk Docker metadata. The deployment remains intentionally minimal: one application environment, no database, no S3 artefact store, and no custom domain. Future work can add private S3/EC2/CloudFormation resources and GitLab deployment stages only after separate approval.

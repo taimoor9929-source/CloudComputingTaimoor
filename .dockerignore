@@ -1,0 +1,13 @@
+.git
+.github
+data
+frontend/node_modules
+frontend/src
+frontend/package*.json
+frontend/vite.config.js
+evidence
+docs
+*.docx
+*.pptx
+__pycache__
+.pytest_cache
