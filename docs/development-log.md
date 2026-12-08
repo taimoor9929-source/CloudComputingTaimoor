@@ -9,3 +9,8 @@
 - Trained and evaluated logistic regression and random forest with group-separated testing.
 - Backend tests: 2 passed. Frontend production build: passed. npm audit: 0 vulnerabilities.
 - Deployment and CI/CD intentionally remain deferred.
+
+## 2026-12-08
+
+- Added the repository CI quality gate for backend tests and the frontend production build.
+- Verified the workflow is committed and pushed; GitHub Actions execution status should be checked in the Actions tab.
